@@ -55,7 +55,7 @@ public class Backend {
             HashMap<String,String[]> map = new HashMap<String,String[]>();
             try (BufferedReader br = new BufferedReader(new FileReader(AccountList))){
                 String line;
-                while ((line = br.readLine()) != "END" || line != null){
+                while ((line = br.readLine()) != null && !line.equals("END")){
                     // usernames cannot have spaces so slice string from index 0 to first space
                     int nameEnd = line.indexOf(" ");
                     String username = line.substring(0, nameEnd);
@@ -64,7 +64,7 @@ public class Backend {
                     String userType = line.substring(16, 18);
 
                     // The balance should always start at 19 Im pretty sure because 0-14 is username, 15 is a space, 16 and 17 are the usertype and 18 is a space
-                    String balanceStr = line.substring(19, line.length()-1);
+                    String balanceStr = line.substring(19);
 
                     // put details in an array so that the hashmap can effectively have two items for the same key
                     // same method used for availablegames for seller and price
@@ -82,13 +82,13 @@ public class Backend {
             HashMap<String,String[]> map = new HashMap<String,String[]>();
             try (BufferedReader br = new BufferedReader(new FileReader(GameList))){
                 String line;
-                while ((line = br.readLine()) != "END" || line != null){
+                while ((line = br.readLine()) != null && !line.equals("END")){
                     // slice out the whole gamename section since you cant account for games with spaces in the title 
                     // (i.e. "Grand Theft Auto" with the username style of .indexOf(" ") slicing would give key "Grand", so "Grand Theft Auto 5" and "Grand Theft Auto 6" would have the same keys)
                     String gameName = line.substring(0, 25);
                     int sellerNameEnd = line.indexOf(" ", 26);
                     String sellerName = line.substring(26, sellerNameEnd);
-                    String price = line.substring(42, line.length()-1);
+                    String price = line.substring(42);
                     String[] details = {sellerName, price};
                     map.put(gameName, details);
                 }
@@ -106,7 +106,7 @@ public class Backend {
             ArrayList<String> collection = new ArrayList<String>();
             try (BufferedReader br = new BufferedReader(new FileReader(GameCollection))){
                 String line;
-                while ((line = br.readLine()) != "END" || line != null){
+                while ((line = br.readLine()) != null && !line.equals("END")){
                     // just adds the entire line to the ArrayList since at no point do these items need to be edited
                     collection.add(line);
                 }
@@ -121,7 +121,7 @@ public class Backend {
             ArrayList<String> transactions = new ArrayList<String>();
             try (BufferedReader br = new BufferedReader(new FileReader(TransactionFile))){
                 String line;
-                while ((line = br.readLine()) != "END" || line != null){
+                while ((line = br.readLine()) != null && !line.equals("END")){
                     transactions.add(line);
                 }
             } catch (IOException e){
@@ -149,7 +149,7 @@ public class Backend {
             // if the username does not already exist, create a new user in AccountList with that username, usertype and credit
             if (this.AccountList.containsKey(username) == false){
                 String userType = transaction.substring(19, 21);
-                String credit = transaction.substring(21, transaction.length()-1);
+                String credit = transaction.substring(22);
                 String[] details = {userType, credit};
                 this.AccountList.put(username, details);
             } else {
@@ -179,7 +179,7 @@ public class Backend {
             String gameName = transaction.substring(3, 29);
             int sellerNameEnd = transaction.indexOf(" ", 30);
             String sellerName = transaction.substring(30, sellerNameEnd);
-            String price = transaction.substring(45, transaction.length()-1);
+            String price = transaction.substring(46);
             String[] details = {sellerName, price};
 
             // add the game to availablegames. this technically also means you cant create a game with a name that already exists thanks to how hashmaps work
@@ -193,15 +193,15 @@ public class Backend {
             String gamename = transaction.substring(3, 29);
             int sellerNameEnd = transaction.indexOf(" ", 30);
             String sellerName = transaction.substring(30, sellerNameEnd);
-            int buyerNameEnd = transaction.indexOf(" ", 45);
-            String buyerName = transaction.substring(45, buyerNameEnd);
-            String priceStr = transaction.substring(61, transaction.length()-1);
+            int buyerNameEnd = transaction.indexOf(" ", 46);
+            String buyerName = transaction.substring(46, buyerNameEnd);
+            String priceStr = transaction.substring(62);
 
             // convert the price and balances of the buyer and seller into doubles
             Double price = Double.parseDouble(priceStr);
             Double buyerBalance = Double.parseDouble(this.AccountList.get(buyerName)[1]);
             Double sellerBalance = Double.parseDouble(this.AccountList.get(sellerName)[1]);
-            if (price < buyerBalance){
+            if (price <= buyerBalance){
                 // sets a decimal format so that, when turned into a string, the balances have the correct number of leading and trailing zeros
                 // this was not necessary for sell() because the input should already be in the correct format, 
                 // whereas we undo that formatting by converting from a string to a double
@@ -228,6 +228,21 @@ public class Backend {
 
         }
 
+        // public void addCredit(int index){
+        //     // This function currently is implemented as if the transaction file's credit field is the total amount of credit for that account
+        //     // This should be true if the document is correct but I am unsure
+        //     String transaction = this.TransactionList.get(index);
+        //     int usernameEnd = transaction.indexOf(" ", 3);
+        //     String username = transaction.substring(3, usernameEnd);
+        //     if (this.AccountList.containsKey(username) == true){
+        //         String userType = transaction.substring(19, 21);
+        //         String credit = transaction.substring(22);
+        //         String[] details = {userType, credit};
+        //         this.AccountList.put(username, details);
+        //     } else {
+        //         System.out.println("ERROR: User does not exist");
+        //     }
+        // }
         public void addCredit(int index){
             // This function currently is implemented as if the transaction file's credit field is the total amount of credit for that account
             // This should be true if the document is correct but I am unsure
@@ -235,12 +250,12 @@ public class Backend {
             int usernameEnd = transaction.indexOf(" ", 3);
             String username = transaction.substring(3, usernameEnd);
             if (this.AccountList.containsKey(username) == true){
-                String userType = transaction.substring(19, 21);
-                String credit = transaction.substring(21, transaction.length()-1);
-                String[] details = {userType, credit};
-                this.AccountList.put(username, details);
+                double addedCredit = Double.parseDouble(transaction.substring(22));
+                double currentBalance = Double.parseDouble(this.AccountList.get(username)[1]);
+                DecimalFormat df = new DecimalFormat("000000.00");
+                this.AccountList.get(username)[1] = df.format(currentBalance + addedCredit);
             } else {
-                System.out.println("ERROR: Username already exists");
+                System.out.println("ERROR: User does not exist");
             }
         }
         
@@ -351,7 +366,7 @@ public class Backend {
                 collectionWriter.close();
                 
             } catch (IOException e){
-                System.out.println("Error creating new available games file");
+                System.out.println("Error creating new game collection file");
             }
 
             if (newAccountFile.exists() && newGamesListFile.exists() && newGamesCollectionFile.exists()) {
