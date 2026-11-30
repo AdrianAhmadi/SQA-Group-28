@@ -225,7 +225,24 @@ public class Backend {
         }
 
         public void refund(int index){
+            // get buyer name, seller name and refund amount
+            String transaction = this.TransactionList.get(index);
+            int buyerNameEnd = transaction.indexOf(" ", 3);
+            String buyerName = transaction.substring(3, buyerNameEnd);
+            int sellerNameEnd = transaction.indexOf(" ", 19);
+            String sellerName = transaction.substring(19, sellerNameEnd);
+            String amountStr = transaction.substring(35);
 
+            Double amount = Double.parseDouble(amountStr);
+            Double buyerBalance = Double.parseDouble(this.AccountList.get(buyerName)[1]);
+            Double sellerBalance = Double.parseDouble(this.AccountList.get(sellerName)[1]);
+            DecimalFormat df = new DecimalFormat("000000.00");
+
+            // give the amount back to the buyer, also take it from the seller
+            buyerBalance += amount;
+            this.AccountList.get(buyerName)[1] = df.format(buyerBalance);
+            sellerBalance -= amount;
+            this.AccountList.get(sellerName)[1] = df.format(sellerBalance);
         }
 
         // public void addCredit(int index){

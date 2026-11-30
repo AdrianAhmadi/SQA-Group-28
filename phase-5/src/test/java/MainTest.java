@@ -32,7 +32,7 @@ class MainTest extends BackendTestBase {
     @Test @DisplayName("MAIN-01 empty transaction file -> data files are rewritten unchanged")
     void main_noTransactions() throws Exception {
         seedData();
-        write(txn);
+        java.nio.file.Files.writeString(txn.toPath(), "");   // makes a completely empty file, write(txn) was adding a blank line
         runMain();
         assertEquals(4, lines(accounts).size());
         assertTrue(lines(accounts).contains(acctLine("admin01", "AA", "000500.00")));
