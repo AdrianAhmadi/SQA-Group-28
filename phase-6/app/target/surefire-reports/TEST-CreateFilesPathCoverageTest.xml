@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="CreateFilesPathCoverageTest" time="0.44" tests="31" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="17"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/mnt/c/Users/adria/OneDrive/Documents/University/SQA/BOOTLEG-STEAM/SQA-Group-28/phase-6/app/target/test-classes:/mnt/c/Users/adria/OneDrive/Documents/University/SQA/BOOTLEG-STEAM/SQA-Group-28/phase-6/app/target/classes:/root/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.2/junit-jupiter-5.10.2.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.2/junit-jupiter-api-5.10.2.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/1.10.2/junit-platform-commons-1.10.2.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.2/junit-jupiter-params-5.10.2.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.2/junit-jupiter-engine-5.10.2.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/1.10.2/junit-platform-engine-1.10.2.jar:"/>
+    <property name="java.vm.vendor" value="Ubuntu"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://ubuntu.com/"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="17"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="/usr/lib/jvm/java-17-openjdk-amd64/lib"/>
+    <property name="sun.java.command" value="/mnt/c/Users/adria/OneDrive/Documents/University/SQA/BOOTLEG-STEAM/SQA-Group-28/phase-6/app/target/surefire/surefirebooter-20261206013047301_3.jar /mnt/c/Users/adria/OneDrive/Documents/University/SQA/BOOTLEG-STEAM/SQA-Group-28/phase-6/app/target/surefire 2026-12-06T01-30-47_114-jvmRun1 surefire-20261206013047301_1tmp surefire_0-20261206013047301_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/mnt/c/Users/adria/OneDrive/Documents/University/SQA/BOOTLEG-STEAM/SQA-Group-28/phase-6/app/target/test-classes:/mnt/c/Users/adria/OneDrive/Documents/University/SQA/BOOTLEG-STEAM/SQA-Group-28/phase-6/app/target/classes:/root/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.2/junit-jupiter-5.10.2.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.2/junit-jupiter-api-5.10.2.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/1.10.2/junit-platform-commons-1.10.2.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.2/junit-jupiter-params-5.10.2.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.2/junit-jupiter-engine-5.10.2.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/1.10.2/junit-platform-engine-1.10.2.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/root"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="/usr/lib/jvm/java-17-openjdk-amd64"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/mnt/c/Users/adria/OneDrive/Documents/University/SQA/BOOTLEG-STEAM/SQA-Group-28/phase-6/app"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="/mnt/c/Users/adria/OneDrive/Documents/University/SQA/BOOTLEG-STEAM/SQA-Group-28/phase-6/app/target/surefire/surefirebooter-20261206013047301_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="17.0.21.1+2-1-22.04.1-Ubuntu"/>
+    <property name="user.name" value="root"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="6.18.58.1-microsoft-standard-WSL2"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="localRepository" value="/root/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://bugs.launchpad.net/ubuntu/+source/openjdk-17"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="java.version" value="17.0.21.1"/>
+    <property name="user.dir" value="/mnt/c/Users/adria/OneDrive/Documents/University/SQA/BOOTLEG-STEAM/SQA-Group-28/phase-6/app"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib/x86_64-linux-gnu/jni:/lib/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu:/usr/lib/jni:/lib:/usr/lib"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Ubuntu"/>
+    <property name="java.vm.version" value="17.0.21.1+2-1-22.04.1-Ubuntu"/>
+    <property name="java.specification.maintenance.version" value="1"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="61.0"/>
+  </properties>
+  <testcase name="path29_gamesWriterFails" classname="CreateFilesPathCoverageTest" time="0.185"/>
+  <testcase name="path30_collectionWriterFails" classname="CreateFilesPathCoverageTest" time="0.01"/>
+  <testcase name="path28_accountsWriterFails" classname="CreateFilesPathCoverageTest" time="0.003"/>
+  <testcase name="path25_accounts2_games2_collection0" classname="CreateFilesPathCoverageTest" time="0.002"/>
+  <testcase name="path26_accounts2_games2_collection1" classname="CreateFilesPathCoverageTest" time="0.004"/>
+  <testcase name="path27_accounts2_games2_collection2" classname="CreateFilesPathCoverageTest" time="0.004"/>
+  <testcase name="path16_accounts1_games2_collection0" classname="CreateFilesPathCoverageTest" time="0.003"/>
+  <testcase name="path17_accounts1_games2_collection1" classname="CreateFilesPathCoverageTest" time="0.003"/>
+  <testcase name="path18_accounts1_games2_collection2" classname="CreateFilesPathCoverageTest" time="0.003"/>
+  <testcase name="path07_accounts0_games2_collection0" classname="CreateFilesPathCoverageTest" time="0.003"/>
+  <testcase name="path08_accounts0_games2_collection1" classname="CreateFilesPathCoverageTest" time="0.002"/>
+  <testcase name="path09_accounts0_games2_collection2" classname="CreateFilesPathCoverageTest" time="0.002"/>
+  <testcase name="path22_accounts2_games1_collection0" classname="CreateFilesPathCoverageTest" time="0.003"/>
+  <testcase name="path23_accounts2_games1_collection1" classname="CreateFilesPathCoverageTest" time="0.002"/>
+  <testcase name="path19_accounts2_games0_collection0" classname="CreateFilesPathCoverageTest" time="0.002"/>
+  <testcase name="path24_accounts2_games1_collection2" classname="CreateFilesPathCoverageTest" time="0.002"/>
+  <testcase name="path31_allWritersFail" classname="CreateFilesPathCoverageTest" time="0.011"/>
+  <testcase name="path13_accounts1_games1_collection0" classname="CreateFilesPathCoverageTest" time="0.003"/>
+  <testcase name="path14_accounts1_games1_collection1" classname="CreateFilesPathCoverageTest" time="0.003"/>
+  <testcase name="path15_accounts1_games1_collection2" classname="CreateFilesPathCoverageTest" time="0.002"/>
+  <testcase name="path04_accounts0_games1_collection0" classname="CreateFilesPathCoverageTest" time="0.003"/>
+  <testcase name="path05_accounts0_games1_collection1" classname="CreateFilesPathCoverageTest" time="0.002"/>
+  <testcase name="path06_accounts0_games1_collection2" classname="CreateFilesPathCoverageTest" time="0.003"/>
+  <testcase name="path20_accounts2_games0_collection1" classname="CreateFilesPathCoverageTest" time="0.002"/>
+  <testcase name="path21_accounts2_games0_collection2" classname="CreateFilesPathCoverageTest" time="0.002"/>
+  <testcase name="path10_accounts1_games0_collection0" classname="CreateFilesPathCoverageTest" time="0.002"/>
+  <testcase name="path11_accounts1_games0_collection1" classname="CreateFilesPathCoverageTest" time="0.002"/>
+  <testcase name="path12_accounts1_games0_collection2" classname="CreateFilesPathCoverageTest" time="0.002"/>
+  <testcase name="path01_accounts0_games0_collection0" classname="CreateFilesPathCoverageTest" time="0.001"/>
+  <testcase name="path02_accounts0_games0_collection1" classname="CreateFilesPathCoverageTest" time="0.001"/>
+  <testcase name="path03_accounts0_games0_collection2" classname="CreateFilesPathCoverageTest" time="0.002"/>
+</testsuite>
