@@ -86,9 +86,9 @@ public class Backend {
                     // slice out the whole gamename section since you cant account for games with spaces in the title 
                     // (i.e. "Grand Theft Auto" with the username style of .indexOf(" ") slicing would give key "Grand", so "Grand Theft Auto 5" and "Grand Theft Auto 6" would have the same keys)
                     String gameName = line.substring(0, 25);
-                    int sellerNameEnd = line.indexOf(" ", 26);
-                    String sellerName = line.substring(26, sellerNameEnd);
-                    String price = line.substring(42);
+                    int sellerNameEnd = line.indexOf(" ", 27);
+                    String sellerName = line.substring(27, sellerNameEnd);
+                    String price = line.substring(43);
                     String[] details = {sellerName, price};
                     map.put(gameName, details);
                 }
@@ -358,7 +358,7 @@ public class Backend {
                 for (String key : gameList.keySet()) {
                     String line = key;
                     // gets the game name, then adds a space, the sellers name, the appropriate amount of spaces so that the sellers name + spaces = 16 characters, and the price
-                    line += " " + gameList.get(key)[0] + String.valueOf(" ").repeat(16-gameList.get(key)[0].length()) + gameList.get(key)[1];
+                    line += "  " + gameList.get(key)[0] + String.valueOf(" ").repeat(15-gameList.get(key)[0].length()) + " " + gameList.get(key)[1];
                     gamewriter.write(line);
                     gamewriter.newLine();
                 }
