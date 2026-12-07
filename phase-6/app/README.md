@@ -126,3 +126,27 @@ Each test is three files with the same name:
 | `tests/expected/NAME.etf` | the expected Daily Transaction File |
 
 All 46 tests use the same data files in `data/` (7 accounts, 5 games, 1 collection entry). They cover login, logout, addcredit, create, delete, sell, buy, refund, the list commands and search, and include both valid and invalid actions. Expected results come from the requirements.
+
+
+---
+
+## 7. Run the Daily Script
+
+The Daily script runs five transaction sessions, saves a separate Daily Transaction File for each session, merges them into one file, and runs the Java Back End.
+
+From the `app/` folder, run:
+
+```
+.\daily.bat
+```
+
+The script uses WSL on Windows to compile and run the C++ Front End and Java Back End. WSL must have `g++` and `javac` installed.
+
+The generated files are saved in `runs/daily/`:
+
+| Folder/File | Purpose |
+|---|---|
+| `session_inputs/` | Copies of the transaction session inputs |
+| `session_transactions/` | Individual Daily Transaction Files |
+| `merged_daily_transactions.atf` | The merged transaction file |
+| `output/` | Updated accounts, available games, and games collection files |
