@@ -130,19 +130,23 @@ All 46 tests use the same data files in `data/` (7 accounts, 5 games, 1 collecti
 
 ---
 
-## 7. Run the Daily Script
+## 7. Run the Daily and Weekly Scripts
 
 The Daily script runs five transaction sessions, saves a separate Daily Transaction File for each session, merges them into one file, and runs the Java Back End.
 
 From the `app/` folder, run:
 
-```
-.\daily.bat
-```
+    .\daily.bat
 
-The script uses WSL on Windows to compile and run the C++ Front End and Java Back End. WSL must have `g++` and `javac` installed.
+The script compiles the C++ Front End and Java Back End using `g++` and `javac`. These tools must be installed and available in PATH.
 
-The generated files are saved in `runs/daily/`:
+The Weekly script runs the Daily process five times, using a different transaction session each day. It restores the original data files on Day 1, then carries changes forward between days.
+
+From the `app/` folder, run:
+
+    .\weekly.bat
+
+The generated files are saved in `runs/daily/` or `runs/weekly/`, depending on which script is run:
 
 | Folder/File | Purpose |
 |---|---|
